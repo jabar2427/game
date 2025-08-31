@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Game Cinta ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #e91e63;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .question {
+            font-size: 1.3em;
+            margin: 30px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #e91e63;
+            border-radius: 50px;
+            margin: 20px 0;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #9c27b0;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
+        }
+
+        button {
+            background: linear-gradient(45deg, #e91e63, #9c27b0);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        }
+
+        .result {
+            display: none;
+            padding: 20px;
+        }
+
+        .flower {
+            font-size: 4em;
+            margin: 20px 0;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .love-letter {
+            background: #fff0f5;
+            border: 2px dashed #e91e63;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #d81b60;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #e91e63;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .progress {
+            background: #f8bbd0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(45deg, #e91e63, #9c27b0);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .heart {
+            color: #e91e63;
+            font-size: 1.5em;
+            margin: 0 5px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mini Game Cinta <span class="heart">❤️</span></h1>
+        
+        <div id="quiz">
+            <div class="progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="question" id="question">
+                Siapa nama orang yang paling aku cintai? <br>
+                <small>(Hint: Kamu! 😘)</small>
+            </div>
+            
+            <input type="text" id="answer" placeholder="Jawaban kamu...">
+            <button onclick="checkAnswer()">Next</button>
+        </div>
+        
+        <div class="result" id="result">
+            <div class="flower">🌹💐🌷🌼</div>
+            <h2>Selamat! Kamu Menang! 🎉</h2>
+            <div class="love-letter">
+                <p>Aku tau kamu pasti bisa! 💕</p>
+                <p>Kamu adalah orang terbaik yang pernah aku temui.</p>
+                <p>kamu beneran mau jadi temen hidupku?😁😊 🥰</p>
+            </div>
+            <button onclick="resetGame()">Main Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Siapa nama orang yang paling aku cintai? <br><small>(Hint: Kamu! 😘)</small>",
+                answer: "Nadya" // Ganti dengan nama cewek targetmu!
+            },
+            {
+                question: "Apa coba zodiak aku?",
+                answer: "aquarius" // Ganti dengan jawaban yang benar!
+            },
+            {
+                question: "Di mana kita pertama kali kenal?",
+                answer: "Pop Up" // Ganti dengan jawaban yang benar!
+            },
+            {
+                question: "Kamuu..mau nggk jadi temen hidupku ?",
+                answer: "Mau" // Ganti dengan jawaban yang benar!
+            },
+            {
+                question: "kamu beneran alay sama aku aja?",
+                answer: "beneran" // Ganti dengan jawaban yang benar!
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function updateProgress() {
+            const progress = (currentQuestion / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answer').value.toLowerCase().trim();
+            const correctAnswer = questions[currentQuestion].answer.toLowerCase();
+
+            if (userAnswer === correctAnswer) {
+                score++;
+                currentQuestion++;
+                
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            } else {
+                alert("Oops! Jawabannya salah. Coba lagi! 💔");
+                document.getElementById('answer').value = '';
+            }
+        }
+
+        function showQuestion() {
+            document.getElementById('question').innerHTML = questions[currentQuestion].question;
+            document.getElementById('answer').value = '';
+            updateProgress();
+        }
+
+        function showResult() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#e91e63', '#9c27b0', '#3f51b5', '#00bcd4', '#4caf50'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 30);
+            }
+        }
+
+        function resetGame() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            showQuestion();
+        }
+
+        // Mulai game
+        showQuestion();
+    </script>
+</body>
+</html>
